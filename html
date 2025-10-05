@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños mi amor💖</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #ffb6c1, #ffa6b8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ✨ Fondo de luces suaves */
+  .sparkles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(white 2px, transparent 3px);
+    background-size: 50px 50px;
+    animation: moveStars 10s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: 100px 100px; }
+  }
+
+  /* 🎉 Título */
+  h1 {
+    color: white;
+    font-size: 3rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    margin-top: 30px;
+    z-index: 3;
+    position: relative;
+  }
+
+  /* 🎂 TORTA CON CHOCOLATE DERRETIDO */
+  .cake {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 50px auto 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 3;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Capas */
+  .layer {
+    border-radius: 12px;
+    box-shadow: inset 0 -8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .layer.bottom {
+    width: 190px;
+    height: 90px;
+    background: linear-gradient(to bottom, #ff8fa3, #ff6384);
+  }
+
+  .layer.top {
+    width: 140px;
+    height: 70px;
+    background: linear-gradient(to bottom, #ffd5e5, #ff9eb5);
+    position: absolute;
+    top: 50px;
+  }
+
+  /* 🍫 Chocolate derretido */
+  .choco-drip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: #4e2a18;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .choco-drip::before,
+  .choco-drip::after {
+    content: "";
+    position: absolute;
+    background: #4e2a18;
+    border-radius: 50%;
+  }
+
+  .choco-drip::before {
+    width: 20px;
+    height: 25px;
+    left: 30px;
+    bottom: -10px;
+  }
+
+  .choco-drip::after {
+    width: 28px;
+    height: 30px;
+    right: 40px;
+    bottom: -15px;
+  }
+
+  /* 🕯️ VELA CENTRAL */
+  .candle {
+    position: absolute;
+    top: 10px;
+    width: 16px;
+    height: 50px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    z-index: 5;
+  }
+
+  .flame {
+    position: absolute;
+    top: -20px;
+    left: 3px;
+    width: 10px;
+    height: 18px;
+    background: radial-gradient(ellipse at center, #fff176 0%, #ff9800 70%);
+    border-radius: 50%;
+    animation: flicker 0.15s infinite alternate;
+    filter: blur(0.3px);
+  }
+
+  @keyframes flicker {
+    from { transform: scale(1) translateY(0); opacity: 1; }
+    to { transform: scale(1.1) translateY(-2px); opacity: 0.85; }
+  }
+
+  /* Texto */
+  p {
+    font-size: 1.2rem;
+    color: #222;
+    text-align: center;
+    margin-top: 1.5rem;
+    z-index: 3;
+    position: relative;
+  }
+
+  /* 💌 Carta */
+  .envelope {
+    font-size: 3rem;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    z-index: 3;
+    position: relative;
+  }
+
+  .envelope:hover {
+    transform: scale(1.2);
+  }
+
+  .card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    width: 85%;
+    max-width: 600px;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.6s;
+    z-index: 3;
+    position: relative;
+  }
+
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .heart {
+    color: red;
+  }
+
+  /* 🎵 Botón de música opcional */
+  .music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff8fa3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s;
+    z-index: 10;
+  }
+
+  .music-btn:hover {
+    transform: scale(1.1);
+  }
+
+</style>
+</head>
+<body>
+  <div class="sparkles"></div>
+
+  <h1>🎉 ¡Feliz Cumpleaños! 🎉</h1>
+
+  <div class="cake">
+    <div class="layer bottom">
+      <div class="choco-drip"></div>
+    </div>
+    <div class="layer top">
+      <div class="choco-drip"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <p>Hoy celebramos un día muy especial, tu cumpleaños mi amor💖.</p>
+
+  <div class="envelope" onclick="showCard()">💌</div>
+
+  <div class="card" id="card">
+    <h2>Mi amor,</h2>
+    <p>
+      Quiero que sepas lo importante que eres para mí. Cada día contigo es un regalo, 
+      y en tu cumpleaños deseo recordarte que eres lo mejor que me ha pasado. 
+      Gracias por ser mi felicidad, la chica de mis sueños. No dudes lo muchísimo que te amo. 
+      Me siento mal de no poder estar a tu ladito, pero tenme presente que sí lo estoy. 
+      Te deseo lo mejor mi vida, que tus sueños y metas se cumplan. 
+      Y sobre todo, que sigamos juntos cumpliendo los nuestros. 
+      Nuevamente, ¡feliz cumpleaños mi Jimenita! ❤️
+    </p>
+    <p style="margin-top: 1rem;">Con todo mi amor,<br>Tu novio 💕</p>
+  </div>
+
+  <!-- 🎵 Música de fondo -->
+  <audio id="bg-music" src="san_lucas.mp3" loop></audio>
+  <button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    function showCard() {
+      document.getElementById("card").classList.toggle("show");
+    }
+
+    // 🎶 Controlar música
+    const music = document.getElementById("bg-music");
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        music.play();
+        playing = true;
+      } else {
+        music.pause();
+        playing = false;
+      }
+    }
+
+    // Opcional: reproducir automáticamente al cargar (algunos navegadores requieren interacción)
+    document.body.addEventListener('click', function() {
+      if (!playing) {
+        music.play();
+        playing = true;
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
